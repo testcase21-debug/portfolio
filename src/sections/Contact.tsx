@@ -1,6 +1,6 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef, useState } from 'react';
-import { Mail, MapPin, Send, Linkedin, Dribbble, Figma } from 'lucide-react';
+import { Mail, MapPin, Send, Linkedin, Briefcase } from 'lucide-react';
 import { toast } from 'sonner';
 
 export default function Contact() {
@@ -16,14 +16,14 @@ export default function Contact() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
+
     // Simulate form submission
     await new Promise(resolve => setTimeout(resolve, 1500));
-    
+
     toast.success('Message sent successfully!', {
       description: 'Thank you for reaching out. I\'ll get back to you soon.',
     });
-    
+
     setFormData({ name: '', email: '', message: '' });
     setIsSubmitting(false);
   };
@@ -65,9 +65,9 @@ export default function Contact() {
   };
 
   const socialLinks = [
-    { icon: Linkedin, label: 'LinkedIn', href: '#' },
-    { icon: Dribbble, label: 'Dribbble', href: '#' },
-    { icon: Figma, label: 'Figma', href: '#' },
+    { icon: Mail, label: 'Email', href: 'mailto:janapriyabotta2509@gmail.com' },
+    { icon: Linkedin, label: 'LinkedIn', href: 'https://www.linkedin.com/in/jana-priya-botta-8bb967227/' },
+    { icon: Briefcase, label: 'Naukri', href: '#' },
   ];
 
   return (
