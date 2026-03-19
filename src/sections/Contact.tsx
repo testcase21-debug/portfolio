@@ -15,17 +15,67 @@ export default function Contact() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    // 1. Validation
+    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+      toast.error('Missing fields', { description: 'Please fill in all fields before sending.' });
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email)) {
+      toast.error('Invalid email', { description: 'Please enter a valid email address.' });
+      return;
+    }
+
+    // 2. Rate Limiting (60 seconds cooldown)
+    const lastSubmit = localStorage.getItem('lastSubmitTime');
+    if (lastSubmit) {
+      const timeSinceLast = Date.now() - parseInt(lastSubmit, 10);
+      if (timeSinceLast < 60000) {
+        const waitTime = Math.ceil((60000 - timeSinceLast) / 1000);
+        toast.error('Too many requests', { description: `Please wait ${waitTime} seconds before sending another message.` });
+        return;
+      }
+    }
+
     setIsSubmitting(true);
 
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1500));
+    try {
+      // 3. Send message via EmailJS API
+      const response = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          service_id: "service_c5f6wmi",
+          template_id: "template_kn6f3gd",
+          user_id: "HNZeCzvDioIp9an_l",
+          template_params: {
+            name: formData.name,
+            email: formData.email,
+            message: formData.message,
+          }
+        })
+      });
 
-    toast.success('Message sent successfully!', {
-      description: 'Thank you for reaching out. I\'ll get back to you soon.',
-    });
-
-    setFormData({ name: '', email: '', message: '' });
-    setIsSubmitting(false);
+      if (response.ok) {
+        localStorage.setItem('lastSubmitTime', Date.now().toString());
+        toast.success('Message sent successfully!', {
+          description: "Thank you for reaching out. I'll get back to you soon.",
+        });
+        setFormData({ name: '', email: '', message: '' });
+      } else {
+        throw new Error('Failed to send');
+      }
+    } catch (error) {
+      toast.error('Something went wrong', {
+        description: 'Failed to send the message. Please try again later.',
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const containerVariants = {
