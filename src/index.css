@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 99%;
+    --foreground: 25 21% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 25 21% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 25 21% 15%;
+    --primary: 42 72% 51%;
+    --primary-foreground: 25 21% 15%;
+    --secondary: 40 20% 96%;
+    --secondary-foreground: 25 21% 15%;
+    --muted: 40 20% 96%;
+    --muted-foreground: 25 10% 45%;
+    --accent: 40 20% 96%;
+    --accent-foreground: 25 21% 15%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 40 15% 90%;
+    --input: 40 15% 90%;
+    --ring: 42 72% 51%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 240 6% 10%;
+    --foreground: 40 20% 96%;
+    --card: 240 6% 12%;
+    --card-foreground: 40 20% 96%;
+    --popover: 240 6% 12%;
+    --popover-foreground: 40 20% 96%;
+    --primary: 42 72% 51%;
+    --primary-foreground: 25 21% 15%;
+    --secondary: 240 4% 16%;
+    --secondary-foreground: 40 20% 96%;
+    --muted: 240 4% 16%;
+    --muted-foreground: 240 5% 65%;
+    --accent: 240 4% 16%;
+    --accent-foreground: 40 20% 96%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 4% 20%;
+    --input: 240 4% 20%;
+    --ring: 42 72% 51%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+  body {
+    @apply bg-brand-light text-brand-dark dark:bg-zinc-900 dark:text-zinc-100 font-sans antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4, h5, h6, .font-serif {
+    font-family: 'Newsreader', serif;
+  }
+}
+
+@layer components {
+  .glass-nav {
+    backdrop-filter: blur(12px);
+    background-color: rgba(253, 252, 251, 0.85);
+  }
+  .dark .glass-nav {
+    background-color: rgba(26, 26, 26, 0.85);
+  }
+  .sepia-filter {
+    filter: sepia(0.3) contrast(1.05) saturate(0.95);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
